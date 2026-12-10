@@ -22,13 +22,19 @@ def process_csv_data(df):
 
     # 5. Add a new column 'Service Code' and populate based on 'Delivery method'
     if 'Delivery method' in df.columns:
+        df['Delivery method'] = (
+            df['Delivery method']
+            .astype(str)
+            .str.replace('\u00a0', ' ', regex=False)
+            .str.strip()
+        )
+
         df['Service Code'] = df['Delivery method'].map({
             '2 - 4 Business Days': 'TPN24',
             'Royal Mail Tracked 24': 'TPN24',
             'Next Day - Tracked 24': 'TPN24',
-            'Direct to giftee - Christmas Shipping': 'TPN24',
-
-        }).fillna('')  # Fill NaN values with an empty string
+            'Direct to giftee - Christmas Shipping': 'TPN24'
+        }).fillna('')
 
     # 6. Update 'Recipient name' with 'Recipient Full Name' if it's not empty
     if 'Recipient Full Name' in df.columns and 'Recipient name' in df.columns:
